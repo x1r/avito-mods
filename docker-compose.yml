@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  server:
+    build: ./tech-int3-server
+    container_name: avito-server
+    ports:
+      - "3001:3001"
+    restart: unless-stopped
+
+  client:
+    build: ./client
+    container_name: avito-client
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    depends_on:
+      - server
+    restart: unless-stopped
